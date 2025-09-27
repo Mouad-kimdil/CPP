@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <exception>
+#include "Form.hpp"
 
 class Bureaucrat {
     public:
@@ -30,7 +31,7 @@ class Bureaucrat {
 
         void incrementGrade();
         void decrementGrade();
-        
+        void signForm( Form &form) const;
     private:
         const std::string	_name;
         short				_grade;

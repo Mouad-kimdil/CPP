@@ -26,11 +26,11 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other) {
 }
 
 const std::string &Bureaucrat::getName() const {
-    return _name;
+    return (_name);
 }
 
 short Bureaucrat::getGrade() const {
-    return _grade;
+    return (_grade);
 }
 
 void Bureaucrat::incrementGrade() {
@@ -45,6 +45,16 @@ void Bureaucrat::decrementGrade() {
         throw GradeTooLowException();
     }
     _grade++;
+}
+
+void Bureaucrat::signForm( Form &form ) const {
+    try {
+        form.beSigned(*this);
+        std::cout << _name << " signed " << form.getName() << std::endl;
+    }
+    catch (std::exception &e) {
+        std::cout << _name << " couldn't sign " << form.getName() << " because " << e.what() << std::endl;
+    }
 }
 
 std::ostream &operator<<(std::ostream &os, const Bureaucrat &bureaucrat) {
