@@ -19,21 +19,21 @@ class Bureaucrat {
                 }
         };
         Bureaucrat();
-        Bureaucrat(const std::string &name, int grade);
+        Bureaucrat(const std::string &name, short grade);
         Bureaucrat(const Bureaucrat &other);
         ~Bureaucrat();
 
         Bureaucrat &operator=(const Bureaucrat &other);
 
         const std::string &getName() const;
-        int getGrade() const;
+        short getGrade() const;
 
         void incrementGrade();
         void decrementGrade();
         
     private:
-        const std::string _name;
-        int _grade;
+        const std::string	_name;
+        short				_grade;
 };
 
 std::ostream &operator<<(std::ostream &os, const Bureaucrat &bureaucrat);
