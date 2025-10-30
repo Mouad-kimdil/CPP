@@ -34,7 +34,7 @@ class AForm {
 		short				getExecute() const;
 
 		void			beSigned( const Bureaucrat &bureaucrat );
-		virtual void	execute( const Bureaucrat &bureaucrat ) = 0;
+		virtual void	execute( Bureaucrat const &bureaucrat ) const = 0;
 	private:
 			const std::string		_name;
 			bool					_isSigned;
