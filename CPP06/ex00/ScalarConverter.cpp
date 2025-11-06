@@ -45,11 +45,11 @@ static LiteralTypes detectType(const std::string &str) {
 	}
 
 	if (str == "nan" || str == "+inf" || str == "-inf") {
-        return (DOUBLE_TYPE);
-    }
-    if (str == "nanf" || str == "+inff" || str == "-inff") {
-        return (FLOAT_TYPE);
-    }
+		return (DOUBLE_TYPE);
+	}
+	if (str == "nanf" || str == "+inff" || str == "-inff") {
+		return (FLOAT_TYPE);
+	}
 
 	if (str.length() > 2 && str[str.length() - 1] == 'f') {
 		return (isValidFloat(str, str.length() - 1) ? FLOAT_TYPE : INVALID_TYPE);
@@ -104,90 +104,28 @@ static void intType(const std::string &str) {
 	std::cout << "double: "<< static_cast<double>(result) << std::endl;
 }
 
-static void floatType(const std::string &str) {
-	float f;
-	double d;
-	
-	if (str == "nanf") {
-		f = std::numeric_limits<float>::quiet_NaN();
-		d = static_cast<double>(f);
-	}
-	else if (str == "+inff") {
-		f = std::numeric_limits<float>::infinity();
-		d = static_cast<double>(f);
-	}
-	else if (str == "-inff") {
-		f = -std::numeric_limits<float>::infinity();
-		d = static_cast<double>(f);
-	}
-	else {
-		std::string floatStr = str.substr(0, str.length() - 1);
-		f = static_cast<float>(std::strtod(floatStr.c_str(), NULL));
+static void numericType(const std::string &str) {
+	double	d;
 
-		d = std::strtod(floatStr.c_str(), NULL);
-	}
-	
-	std::cout << "char: ";
-	if (std::isnan(f) || std::isinf(f) || f != static_cast<int>(f) || 
-		f < std::numeric_limits<char>::min() || f > std::numeric_limits<char>::max()) {
-		std::cout << "impossible" << std::endl;
-	}
-	else if (static_cast<int>(f) < 32 || static_cast<int>(f) > 126) {
-		std::cout << "Non displayable" << std::endl;
-	}
-	else {
-		std::cout << "'" << static_cast<char>(f) << "'" << std::endl;
-	}
-	
-	std::cout << "int: ";
-	if (std::isnan(f) || std::isinf(f) || f > INT_MAX || f < INT_MIN) {
-		std::cout << "impossible" << std::endl;
-	}
-	else {
-		std::cout << static_cast<int>(f) << std::endl;
-	}
-	
-	std::cout << "float: ";
-	if (std::isnan(f)) {
-		std::cout << "nanf" << std::endl;
-	}
-	else if (std::isinf(f)) {
-		std::cout << (f > 0 ? "+inff" : "-inff") << std::endl;
-	}
-	else {
-		std::cout << std::fixed << std::setprecision(1) << f << "f" << std::endl;
-	}
-	
-	std::cout << "double: ";
-	if (std::isnan(d)) {
-		std::cout << "nan" << std::endl;
-	}
-	else if (std::isinf(d)) {
-		std::cout << (d > 0 ? "+inf" : "-inf") << std::endl;
-	}
-	else {
-		std::cout << std::fixed << std::setprecision(1) << d << std::endl;
-	}
-}
-
-static void doubleType(const std::string &str) {
-	double d;
-	
-	if (str == "nan") {
+	if (str == "nanf" || str == "nan") {
 		d = std::numeric_limits<double>::quiet_NaN();
 	}
-	else if (str == "+inf") {
+	else if (str == "+inff" || str == "+inf") {
 		d = std::numeric_limits<double>::infinity();
 	}
-	else if (str == "-inf") {
+	else if (str == "-inff" || str == "-inf") {
 		d = -std::numeric_limits<double>::infinity();
+	}
+	else if (str.at(str.size() - 1) == 'f') {
+		std::string floatStr = str.substr(0, str.length() - 1);
+		d = std::strtod(floatStr.c_str(), NULL);
 	}
 	else {
 		d = std::strtod(str.c_str(), NULL);
 	}
-	
+		
 	std::cout << "char: ";
-	if (std::isnan(d) || std::isinf(d) || d != static_cast<int>(d) || 
+	if (std::isnan(d) || std::isinf(d) ||
 		d < std::numeric_limits<char>::min() || d > std::numeric_limits<char>::max()) {
 		std::cout << "impossible" << std::endl;
 	}
@@ -197,27 +135,28 @@ static void doubleType(const std::string &str) {
 	else {
 		std::cout << "'" << static_cast<char>(d) << "'" << std::endl;
 	}
-	
+		
 	std::cout << "int: ";
-	if (std::isnan(d) || std::isinf(d) || d > INT_MAX || d < INT_MIN) {
+	if (std::isnan(d) || std::isinf(d) ||
+		d < static_cast<double>(std::numeric_limits<int>::min()) ||
+		d > static_cast<double>(std::numeric_limits<int>::max())) {
 		std::cout << "impossible" << std::endl;
 	}
 	else {
 		std::cout << static_cast<int>(d) << std::endl;
 	}
-	
-	float f = static_cast<float>(d);
+		
 	std::cout << "float: ";
-	if (std::isnan(f)) {
+	if (std::isnan(d)) {
 		std::cout << "nanf" << std::endl;
 	}
-	else if (std::isinf(f)) {
-		std::cout << (f > 0 ? "+inff" : "-inff") << std::endl;
+	else if (std::isinf(d)) {
+		std::cout << (d > 0 ? "+inff" : "-inff") << std::endl;
 	}
 	else {
-		std::cout << std::fixed << std::setprecision(1) << f << "f" << std::endl;
+		std::cout << std::fixed << std::setprecision(1) << static_cast<float>(d) << "f" << std::endl;
 	}
-	
+		
 	std::cout << "double: ";
 	if (std::isnan(d)) {
 		std::cout << "nan" << std::endl;
@@ -245,11 +184,11 @@ void	ScalarConverter::convert(const std::string &str) {
 			break ;
 		}
 		case FLOAT_TYPE: {
-			floatType(str);
+			numericType(str);
 			break;
 		}
 		case DOUBLE_TYPE: {
-			doubleType(str);
+			numericType(str);
 			break;
 		}
 		case INVALID_TYPE:

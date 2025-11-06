@@ -1,8 +1,10 @@
 #pragma once
 
 #include <iostream>
+#include <errno.h>
 #include <string>
 #include <limits>
+#include <climits>
 #include <cstdlib>
 #include <iomanip>
 #include <cctype>
