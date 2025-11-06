@@ -99,8 +99,9 @@ static void intType(const std::string &str) {
 	else {
 		std::cout << static_cast<int>(result) << std::endl;
 	}
-	std::cout << "float: "  << std::fixed << std::setprecision(1) << static_cast<float>(result) << "f" << std::endl;
-	std::cout << "double: " << std::fixed << std::setprecision(1) << static_cast<double>(result) << std::endl;
+	std::cout << std::fixed << std::setprecision(1);
+	std::cout << "float: " << static_cast<float>(result) << "f" << std::endl;
+	std::cout << "double: "<< static_cast<double>(result) << std::endl;
 }
 
 static void floatType(const std::string &str) {
@@ -122,6 +123,7 @@ static void floatType(const std::string &str) {
 	else {
 		std::string floatStr = str.substr(0, str.length() - 1);
 		f = static_cast<float>(std::strtod(floatStr.c_str(), NULL));
+
 		d = std::strtod(floatStr.c_str(), NULL);
 	}
 	
