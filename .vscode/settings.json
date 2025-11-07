@@ -67,6 +67,10 @@
 		"ostream": "cpp",
 		"stop_token": "cpp",
 		"text_encoding": "cpp",
-		"thread": "cpp"
+		"thread": "cpp",
+		"numeric": "cpp",
+		"numbers": "cpp",
+		"ranges": "cpp",
+		"sstream": "cpp"
 	}
 }
