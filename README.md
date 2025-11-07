@@ -77,6 +77,31 @@ This repository contains implementations of C++ modules focusing on core object-
 **Resources:**
 - `resources/deep_copy_vs_shallow_copy.tldr`: Visual diagram explaining deep vs shallow copying concepts
 
+### CPP05 - Exception Handling & Forms
+**Concepts Covered:**
+- Exception handling with try/catch blocks
+- Custom exception classes
+- Exception safety and RAII
+- Bureaucratic form system design
+
+**Exercises:**
+- **ex00**: Bureaucrat class with grade validation
+- **ex01**: Form class with signing requirements
+- **ex02**: Concrete form implementations (Shrubbery, Robotomy, Presidential)
+- **ex03**: Intern class with form creation factory
+
+### CPP06 - Type Casting & Serialization
+**Concepts Covered:**
+- Static casting and type conversions
+- Scalar type detection and conversion
+- Serialization and deserialization
+- Runtime type identification
+
+**Exercises:**
+- **ex00**: ScalarConverter for type detection and conversion
+- **ex01**: Serializer for pointer/data conversion
+- **ex02**: Base class identification without RTTI
+
 ## 🎯 Key Learning Objectives
 
 ### Memory Management
@@ -130,6 +155,8 @@ The modules are designed with increasing complexity:
 3. **CPP02**: Operator overloading and canonical form
 4. **CPP03**: Inheritance and virtual functions
 5. **CPP04**: Advanced polymorphism and design patterns
+6. **CPP05**: Exception handling and form systems
+7. **CPP06**: Type casting and serialization
 
 Each module builds upon concepts from previous modules, creating a comprehensive learning path through C++ object-oriented programming.
 
@@ -143,6 +170,14 @@ Each module builds upon concepts from previous modules, creating a comprehensive
 - **Error Handling**: Defensive programming with null checks and bounds validation
 
 This repository demonstrates a complete journey from basic C++ concepts to advanced object-oriented design patterns, providing a solid foundation for modern C++ development.
+
+## 🛠️ Project Structure
+
+The repository includes:
+- **Source Files**: All `.cpp` and `.hpp` files are tracked
+- **Resources**: Educational materials and diagrams in `resources/` directories
+- **Subjects**: PDF specifications in `Subject/` directories
+- **Build System**: Makefiles for each exercise
 
 ## Contributing
 
