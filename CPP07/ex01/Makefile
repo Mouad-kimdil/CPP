@@ -6,7 +6,7 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -MMD -MP
 OBJ_DIR = obj
 RM = rm -rf
 
-SRCS = main.cpp iter.cpp
+SRCS = main.cpp
 OBJS = ${addprefix ${OBJ_DIR}/, ${SRCS:.cpp=.o}}
 DEPENDS = ${OBJS:.o=.d}
 
