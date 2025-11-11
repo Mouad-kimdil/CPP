@@ -165,8 +165,6 @@ All projects are compiled with:
 ## 📖 Resources & Documentation
 
 - **CPP02/resources/note.txt**: Comprehensive guide to IEEE 754 floating-point representation
-- **CPP04/resources/deep_copy_vs_shallow_copy.tldr**: Visual diagram explaining memory copying concepts
-- **CPP07/ex01/COMPREHENSIVE_EXPLANATION.md**: Template compilation process and type deduction analysis
 
 ## 🚀 Progressive Complexity
 
