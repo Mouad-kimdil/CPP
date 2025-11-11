@@ -102,6 +102,21 @@ This repository contains implementations of C++ modules focusing on core object-
 - **ex01**: Serializer for pointer/data conversion
 - **ex02**: Base class identification without RTTI
 
+### CPP07 - Templates & Generic Programming
+**Concepts Covered:**
+- Function templates and template argument deduction
+- Class templates and template instantiation
+- Template parameter types (typename vs non-type)
+- Generic programming principles
+- Template compilation model (.hpp/.tpp file organization)
+- Deep copy implementation in templated classes
+
+**Exercises:**
+- **ex00**: Basic function templates (swap, min, max)
+- **ex01**: Function template iter for array iteration
+- **ex02**: Array class template with full functionality
+
+
 ## 🎯 Key Learning Objectives
 
 ### Memory Management
@@ -127,6 +142,12 @@ This repository contains implementations of C++ modules focusing on core object-
 - **Prototype Pattern**: Materia cloning system
 - **Interface Segregation**: Pure virtual interfaces
 
+### Generic Programming
+- **Template Functions**: Code reuse across different types
+- **Template Classes**: Generic container implementations
+- **Type Deduction**: Automatic type inference by compiler
+- **Template Specialization**: Customized behavior for specific types
+
 ## 🔧 Compilation
 
 Each module includes a Makefile with standard rules:
@@ -145,6 +166,7 @@ All projects are compiled with:
 
 - **CPP02/resources/note.txt**: Comprehensive guide to IEEE 754 floating-point representation
 - **CPP04/resources/deep_copy_vs_shallow_copy.tldr**: Visual diagram explaining memory copying concepts
+- **CPP07/ex01/COMPREHENSIVE_EXPLANATION.md**: Template compilation process and type deduction analysis
 
 ## 🚀 Progressive Complexity
 
@@ -157,6 +179,7 @@ The modules are designed with increasing complexity:
 5. **CPP04**: Advanced polymorphism and design patterns
 6. **CPP05**: Exception handling and form systems
 7. **CPP06**: Type casting and serialization
+8. **CPP07**: Templates and generic programming
 
 Each module builds upon concepts from previous modules, creating a comprehensive learning path through C++ object-oriented programming.
 
