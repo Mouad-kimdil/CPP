@@ -1,7 +1,7 @@
 NAME = iter
 
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -MMD -MP
+CXXFLAGS = -Wall -Wextra -Werror -MMD -MP -std=c++98 
 
 OBJ_DIR = obj
 RM = rm -rf
