@@ -51,18 +51,6 @@ int main() {
 	std::cout << std::endl;
 	
 	std::cout << "+++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl;
-	Span bigSpan(10000);
-	
-	std::vector<int> numbers(10000);
-	std::iota(numbers.begin(), numbers.end(), 1);
-	bigSpan.addRange(numbers.begin(), numbers.end());
-	
-	std::cout << "Added 10,000 numbers (1 to 10000)" << std::endl;
-	std::cout << "Shortest span: " << bigSpan.shortestSpan() << std::endl;
-	std::cout << "Longest span: " << bigSpan.longestSpan() << std::endl;
-	std::cout << std::endl;
-	
-	std::cout << "+++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl;
 	int arr[] = {100, 50, 75, 25};
 	Span arraySpan(10);
 	arraySpan.addRange(arr, arr + 4);

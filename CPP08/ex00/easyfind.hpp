@@ -3,7 +3,7 @@
 #include <iostream>
 #include <algorithm>
 #include <exception>
-#include <forward_list>
+#include <vector>
 
 template <typename T>
 typename T::const_iterator	easyfind(const T &type, int n) {
