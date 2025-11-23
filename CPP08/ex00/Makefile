@@ -1,4 +1,4 @@
-NAME = 
+NAME = easyfind
 
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -MMD -MP -std=c++98 
