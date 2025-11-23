@@ -263,9 +263,22 @@ T	&myList<T>::back() {
 	return (_tail->data);
 }
 
-// template <typename T>
-// myList<T>::iterator	myList<T>::insert(iterator pos, const T &value) {
+template <typename T>
+typename myList<T>::iterator	myList<T>::insert(iterator pos, const T &value) {
+	Node	*curr = pos._current;
+	Node	*newNode = new Node{value, curr, curr->prev};
 
-// }
+	curr->prev->next = newNode;
+	curr->prev = newNode;
+	if (curr == _head) {
+		_head = newNode;
+	}
+	if (curr == _sentinel) {
+		_tail = newNode;
+	}
+	_size++;
+	return (iterator(newNode));
+}
 
 #endif
+
