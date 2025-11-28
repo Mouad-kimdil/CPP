@@ -14,6 +14,7 @@ class BitcoinExchange {
 		bool	loadDatabase(const std::string &fileName);
 		bool	isValidDate(const std::string &date);
 		bool	isValidValue(const std::string &value);
+		bool	isValidRate(const std::string &rate);
 		double	findExchangeRate(const std::string &date);
 		bool	isLeapYear(int year);
 	
