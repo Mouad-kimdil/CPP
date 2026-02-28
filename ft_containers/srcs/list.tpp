@@ -159,12 +159,14 @@ void	myList<T>::push_front(const T &value) {
 
 	if (_head == _sentinel) {
 		_head = newNode;
+		_tail = newNode;
 	}
 	else {
 		_head->prev = newNode;
 	}
 	_head = newNode;
 	_sentinel->next = _head;
+	_sentinel->prev = _tail;
 	_size++;
 }
 
@@ -259,7 +261,17 @@ T	&myList<T>::front() {
 }
 
 template <typename T>
+const T	&myList<T>::front() const {
+	return (_head->data);
+}
+
+template <typename T>
 T	&myList<T>::back() {
+	return (_tail->data);
+}
+
+template <typename T>
+const T	&myList<T>::back() const {
 	return (_tail->data);
 }
 
@@ -278,6 +290,32 @@ typename myList<T>::iterator	myList<T>::insert(iterator pos, const T &value) {
 	}
 	_size++;
 	return (iterator(newNode));
+}
+
+template <typename T>
+bool	operator==(const myList<T> &lhs, const myList<T> &rhs) {
+	if (lhs.size() != rhs.size()) return false;
+	typename myList<T>::const_iterator it1 = lhs.begin();
+	typename myList<T>::const_iterator it2 = rhs.begin();
+	while (it1 != lhs.end()) {
+		if (*it1 != *it2) return false;
+		++it1;
+		++it2;
+	}
+	return true;
+}
+
+template <typename T>
+bool	operator<(const myList<T> &lhs, const myList<T> &rhs) {
+	typename myList<T>::const_iterator it1 = lhs.begin();
+	typename myList<T>::const_iterator it2 = rhs.begin();
+	while (it1 != lhs.end() && it2 != rhs.end()) {
+		if (*it1 < *it2) return true;
+		if (*it2 < *it1) return false;
+		++it1;
+		++it2;
+	}
+	return lhs.size() < rhs.size();
 }
 
 #endif

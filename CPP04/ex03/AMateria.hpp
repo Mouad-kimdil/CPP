@@ -15,7 +15,7 @@ class AMateria {
         virtual ~AMateria();
         AMateria &operator=( const AMateria &other );
 
-        std::string const &getType() const; // Return the materia type
+        std::string const &getType() const;
         void               setType( std::string &_type );
 
         virtual AMateria *clone() const = 0;

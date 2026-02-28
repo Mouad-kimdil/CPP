@@ -4,7 +4,7 @@ MateriaSource::MateriaSource() {
     for (int i = 0; i < 4; i++) {
         templates[i] = NULL;
     }
-    std::cout << "MateriaSource default constructor has been called!" << std::endl;
+    std::cout << "MateriaSource default constructor called" << std::endl;
 }
 
 MateriaSource::MateriaSource( const MateriaSource &other ) {
@@ -14,14 +14,14 @@ MateriaSource::MateriaSource( const MateriaSource &other ) {
         else
             templates[i] = NULL;
     }
-    std::cout << "MateriaSource copy constructor has been called!" << std::endl;
+    std::cout << "MateriaSource copy constructor called" << std::endl;
 }
 
 MateriaSource::~MateriaSource() {
+    std::cout << "MateriaSource destructor called" << std::endl;
     for (int i = 0; i < 4; i++) {
         delete templates[i];
     }
-    std::cout << "MateriaSource destructor has been called!" << std::endl;
 }
 
 MateriaSource &MateriaSource::operator=( const MateriaSource &other ) {

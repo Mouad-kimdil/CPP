@@ -2,15 +2,15 @@
 
 Cat::Cat() : Animal() {
     type = "Cat";
-    std::cout << "Cat default constructor has been called!" << std::endl;
+    std::cout << "Cat default constructor called" << std::endl;
 }
 
 Cat::Cat(const Cat &other) : Animal(other) {
-    std::cout << "Cat copy constructor has been called!" << std::endl;
+    std::cout << "Cat copy constructor called" << std::endl;
 }
 
 Cat::~Cat() {
-    std::cout << "Cat destructor has been called!" << std::endl;
+    std::cout << "Cat destructor called" << std::endl;
 }
 
 Cat &Cat::operator=(const Cat &other) {

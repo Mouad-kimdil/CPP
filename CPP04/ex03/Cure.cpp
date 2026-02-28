@@ -2,15 +2,15 @@
 #include "ICharacter.hpp"
 
 Cure::Cure() : AMateria("cure") {
-    std::cout << "Cure default constructor has been called!" << std::endl;
+    std::cout << "Cure default constructor called" << std::endl;
 }
 
 Cure::Cure( const Cure &other ) : AMateria(other) {
-    std::cout << "Cure copy constructor has been called!" << std::endl;
+    std::cout << "Cure copy constructor called" << std::endl;
 }
 
 Cure::~Cure() {
-    std::cout << "Cure destructor has been called!" << std::endl;
+    std::cout << "Cure destructor called" << std::endl;
 }
 
 Cure    &Cure::operator=( const Cure &other ) {
@@ -25,5 +25,6 @@ AMateria *Cure::clone() const {
 }
 
 void    Cure::use( ICharacter &target ) {
-    std::cout << "* heals " << target.getName() << "'s wounds *" << std::endl;
+    (void)target;
+    std::cout << "* cure *" << std::endl;
 }

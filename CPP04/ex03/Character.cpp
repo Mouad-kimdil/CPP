@@ -27,10 +27,10 @@ Character::Character( const Character &other ) : name(other.name) {
 }
 
 Character::~Character() {
+    std::cout << "Character destructor called" << std::endl;
     for (int i = 0; i < 4; i++) {
         delete inventory[i];
     }
-    std::cout << "Character destructor called" << std::endl;
 }
 
 Character   &Character::operator=( const Character &other ) {

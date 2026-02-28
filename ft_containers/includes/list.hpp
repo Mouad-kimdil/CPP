@@ -6,6 +6,11 @@
 
 template <typename T>
 class myList {
+	public:
+		typedef T            value_type;
+		typedef size_t       size_type;
+		typedef T&           reference;
+		typedef const T&     const_reference;
 	private:
 		struct Node{
 			T		data;
@@ -119,7 +124,9 @@ class myList {
 		void	pop_front();
 		void	pop_back();
 		T		&front();
+		const T	&front() const;
 		T		&back();
+		const T	&back() const;
 
 		iterator	insert(iterator pos, const T &value);
 };

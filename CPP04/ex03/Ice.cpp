@@ -2,15 +2,15 @@
 #include "ICharacter.hpp"
 
 Ice::Ice() : AMateria("ice") {
-    std::cout << "Ice default constructor has been called!" << std::endl;
+    std::cout << "Ice default constructor called" << std::endl;
 }
 
 Ice::Ice( const Ice &other ) : AMateria(other) {
-    std::cout << "Ice copy constructor has been called!" << std::endl;
+    std::cout << "Ice copy constructor called" << std::endl;
 }
 
 Ice::~Ice() {
-    std::cout << "Ice destructor has been called!" << std::endl;
+    std::cout << "Ice destructor called" << std::endl;
 }
 
 Ice &Ice::operator=( const Ice &other ) {
@@ -25,5 +25,6 @@ AMateria *Ice::clone() const {
 }
 
 void    Ice::use( ICharacter &target ) {
-    std::cout << "* shoots an ice bolt at " << target.getName() << " *" << std::endl;
+    (void)target;
+    std::cout << "* ice *" << std::endl;
 }

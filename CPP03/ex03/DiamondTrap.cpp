@@ -9,7 +9,7 @@ DiamondTrap::DiamondTrap() :
     this->HitPoint = FragTrap::HitPoint;
     this->EnergyPoint = ScavTrap::EnergyPoint;
     this->AttackDamage = FragTrap::AttackDamage;
-    std::cout << "DiamondTrap constructor called" << std::endl;
+    std::cout << "DiamondTrap default constructor called" << std::endl;
 }
 
 DiamondTrap::DiamondTrap( std::string name ) :
@@ -21,7 +21,7 @@ DiamondTrap::DiamondTrap( std::string name ) :
     this->HitPoint = FragTrap::HitPoint;
     this->EnergyPoint = ScavTrap::EnergyPoint;
     this->AttackDamage = FragTrap::AttackDamage;
-    std::cout << "DiamondTrap constructor called" << std::endl;
+    std::cout << "DiamondTrap parameterized constructor called" << std::endl;
 }
 
 DiamondTrap::DiamondTrap( const DiamondTrap &other ) : 
@@ -46,7 +46,6 @@ DiamondTrap &DiamondTrap::operator=( const DiamondTrap &other ) {
         this->EnergyPoint = other.EnergyPoint;
         this->AttackDamage = other.AttackDamage;
     }
-    std::cout << "DiamondTrap copy assignment operator called" << std::endl;
     return (*this);
 }
 

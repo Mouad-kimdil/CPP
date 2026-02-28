@@ -1,0 +1,50 @@
+# Build artifacts
+*.o
+*.a
+*.so
+*.d
+obj/
+objs/
+build/
+*.exe
+
+# Executables (module binaries)
+ScavTrap
+FragTrap
+DiamondTrap
+ClapTrap
+Animal
+Brain
+Interface
+PhoneBook
+Megaphone
+Polymorphism
+Bureaucrat
+Intern
+ScalarConverter
+Serializer
+RPN
+PmergeMe
+BitcoinExchange
+MutantStack
+Span
+easyfind
+list
+vector
+ft_containers
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & temp
+*.log
+*.tmp
+*.temp

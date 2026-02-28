@@ -1,205 +1,105 @@
-# C++ Modules - Object-Oriented Programming Journey
+# C++ Modules
 
-This repository contains implementations of C++ modules focusing on core object-oriented programming concepts, from basic classes to advanced design patterns.
+A collection of C++ modules (CPP00–CPP09) and a custom STL-style container library (ft_containers). Each module focuses on a specific topic with full exercise implementations.
 
-## 📚 Module Overview
+---
 
-### CPP00 - Introduction to C++
-**Concepts Covered:**
-- Basic C++ syntax and structure
-- Input/output operations
-- String manipulation
-- Basic class implementation
+## Repository structure
 
-**Exercises:**
-- **ex00**: Simple string manipulation program
-- **ex01**: PhoneBook class with contact management
-- **ex02**: Account class with banking operations
-
-### CPP01 - Memory Allocation & References
-**Concepts Covered:**
-- Dynamic memory allocation (`new`/`delete`)
-- References vs Pointers
-- Memory management best practices
-- Stack vs Heap allocation
-
-**Exercises:**
-- **ex00**: Zombie class with heap/stack allocation
-- **ex01**: Zombie horde creation
-- **ex02**: Brain vs brainz - reference usage
-- **ex03**: HumanA/HumanB with weapon references
-- **ex04**: File replacement utility
-- **ex05-06**: Harl logging system
-
-### CPP02 - Operator Overloading & Orthodox Canonical Form
-**Concepts Covered:**
-- Operator overloading
-- Orthodox Canonical Form (Rule of Three)
-- Copy constructors and assignment operators
-- Fixed-point arithmetic implementation
-
-**Exercises:**
-- **ex00**: Basic Fixed class implementation
-- **ex01**: Fixed class with conversions
-- **ex02**: Complete Fixed class with operators
-
-**Resources:**
-- `resources/note.txt`: Detailed explanation of IEEE 754 floating-point representation
-
-### CPP03 - Inheritance
-**Concepts Covered:**
-- Class inheritance
-- Virtual functions and polymorphism
-- Constructor/destructor chaining
-- Diamond inheritance problem
-
-**Exercises:**
-- **ex00**: ClapTrap base class
-- **ex01**: ScavTrap inheritance
-- **ex02**: FragTrap inheritance
-- **ex03**: DiamondTrap multiple inheritance
-
-### CPP04 - Polymorphism & Abstract Classes
-**Concepts Covered:**
-- Runtime polymorphism vs compile-time binding
-- Virtual functions and pure virtual functions
-- Abstract classes and interfaces
-- Deep vs shallow copying
-- Design patterns (Factory, Prototype)
-- Correct vs incorrect polymorphism implementation
-
-**Exercises:**
-- **ex00**: Animal polymorphism basics + WrongAnimal/WrongCat (demonstrates incorrect polymorphism)
-- **ex01**: Deep copy with Brain class
-- **ex02**: Abstract Animal class (same main as ex01, but Animal cannot be instantiated)
-- **ex03**: Materia system with interfaces
-
-**Resources:**
-- `resources/deep_copy_vs_shallow_copy.tldr`: Visual diagram explaining deep vs shallow copying concepts
-
-### CPP05 - Exception Handling & Forms
-**Concepts Covered:**
-- Exception handling with try/catch blocks
-- Custom exception classes
-- Exception safety and RAII
-- Bureaucratic form system design
-
-**Exercises:**
-- **ex00**: Bureaucrat class with grade validation
-- **ex01**: Form class with signing requirements
-- **ex02**: Concrete form implementations (Shrubbery, Robotomy, Presidential)
-- **ex03**: Intern class with form creation factory
-
-### CPP06 - Type Casting & Serialization
-**Concepts Covered:**
-- Static casting and type conversions
-- Scalar type detection and conversion
-- Serialization and deserialization
-- Runtime type identification
-
-**Exercises:**
-- **ex00**: ScalarConverter for type detection and conversion
-- **ex01**: Serializer for pointer/data conversion
-- **ex02**: Base class identification without RTTI
-
-### CPP07 - Templates & Generic Programming
-**Concepts Covered:**
-- Function templates and template argument deduction
-- Class templates and template instantiation
-- Template parameter types (typename vs non-type)
-- Generic programming principles
-- Template compilation model (.hpp/.tpp file organization)
-- Deep copy implementation in templated classes
-
-**Exercises:**
-- **ex00**: Basic function templates (swap, min, max)
-- **ex01**: Function template iter for array iteration
-- **ex02**: Array class template with full functionality
-
-
-## 🎯 Key Learning Objectives
-
-### Memory Management
-- Understanding stack vs heap allocation
-- Proper use of `new` and `delete`
-- Avoiding memory leaks and dangling pointers
-- Deep copying for classes with pointer members
-
-### Object-Oriented Design
-- Encapsulation and data hiding
-- Inheritance hierarchies
-- Polymorphic behavior through virtual functions
-- Interface design with pure virtual functions
-
-### C++ Best Practices
-- Orthodox Canonical Form implementation
-- RAII (Resource Acquisition Is Initialization)
-- Proper constructor/destructor chaining
-- Forward declarations to avoid circular dependencies
-
-### Design Patterns
-- **Factory Pattern**: MateriaSource creates different materia types
-- **Prototype Pattern**: Materia cloning system
-- **Interface Segregation**: Pure virtual interfaces
-
-### Generic Programming
-- **Template Functions**: Code reuse across different types
-- **Template Classes**: Generic container implementations
-- **Type Deduction**: Automatic type inference by compiler
-- **Template Specialization**: Customized behavior for specific types
-
-## 🔧 Compilation
-
-Each module includes a Makefile with standard rules:
-```bash
-make        # Compile the project
-make clean  # Remove object files
-make fclean # Remove object files and executable
-make re     # Recompile everything
+```
+CPP/
+├── CPP00/    Introduction to C++
+├── CPP01/    Memory allocation & references
+├── CPP02/    Operator overloading & orthodox canonical form
+├── CPP03/    Inheritance
+├── CPP04/    Polymorphism & abstract classes
+├── CPP05/    Exception handling & forms
+├── CPP06/    Type casting & serialization
+├── CPP07/    Templates & generic programming
+├── CPP08/    STL containers & algorithms
+├── CPP09/    Algorithmic challenges
+├── ft_containers/   Custom container library (list, vector, stack, queue)
+└── README.md
 ```
 
-All projects are compiled with:
-- C++98 standard compliance
-- Wall, Wextra, Werror flags for strict error checking
+Each module has a **Subject/** folder (assignment) and **ex00/**, **ex01/**, … with source and a Makefile.
 
-## 📖 Resources & Documentation
+---
 
-- **CPP02/resources/note.txt**: Comprehensive guide to IEEE 754 floating-point representation
+## Modules overview
 
-## 🚀 Progressive Complexity
+| Module | Topics | Exercises |
+|--------|--------|-----------|
+| **CPP00** | Basics, I/O, strings, classes | Megaphone, PhoneBook, Account |
+| **CPP01** | new/delete, references, RAII | Zombie, horde, Brain, HumanA/B, Sed, Harl |
+| **CPP02** | Canonical form, fixed-point | Fixed (ex00–02), Point & BSP (ex03) |
+| **CPP03** | Inheritance, virtuals | ClapTrap, ScavTrap, FragTrap, DiamondTrap |
+| **CPP04** | Polymorphism, abstract, deep copy | Animal, Dog/Cat, Brain, Materia (ex03) |
+| **CPP05** | Exceptions, forms | Bureaucrat, Form, concrete forms, Intern |
+| **CPP06** | Casting, serialization | ScalarConverter, Serializer, Base identify |
+| **CPP07** | Templates | swap/min/max, iter, Array&lt;T&gt; |
+| **CPP08** | STL usage | easyfind, Span, MutantStack |
+| **CPP09** | Algorithms | BitcoinExchange, RPN, PmergeMe (Ford–Johnson) |
 
-The modules are designed with increasing complexity:
+---
 
-1. **CPP00**: Basic C++ syntax and simple classes
-2. **CPP01**: Memory management and references
-3. **CPP02**: Operator overloading and canonical form
-4. **CPP03**: Inheritance and virtual functions
-5. **CPP04**: Advanced polymorphism and design patterns
-6. **CPP05**: Exception handling and form systems
-7. **CPP06**: Type casting and serialization
-8. **CPP07**: Templates and generic programming
+## ft_containers
 
-Each module builds upon concepts from previous modules, creating a comprehensive learning path through C++ object-oriented programming.
+STL-like containers and utilities. Each container lives in its own directory.
 
-## 💡 Key Takeaways
+### Layout
 
-- **Memory Safety**: Proper allocation/deallocation patterns
-- **Polymorphism**: Runtime behavior selection through virtual functions
-- **Design Patterns**: Reusable solutions to common programming problems
-- **C++98 Compliance**: Understanding legacy C++ standards and constraints
-- **Code Organization**: Proper header/implementation file separation
-- **Error Handling**: Defensive programming with null checks and bounds validation
+```
+ft_containers/
+├── list/       list.hpp, list.tpp, main.cpp, Makefile
+├── vector/     vector.hpp, vector.tpp, vector.cpp, Makefile
+├── stack/      stack.hpp, main.cpp, Makefile  (uses vector)
+├── queue/      queue.hpp, main.cpp, Makefile (uses list)
+├── includes/   shared headers (utils, ft_containers.hpp)
+└── Makefile    root: make list, make vector, make stack, make queue, make all
+```
 
-This repository demonstrates a complete journey from basic C++ concepts to advanced object-oriented design patterns, providing a solid foundation for modern C++ development.
+### Build
 
-## 🛠️ Project Structure
+```bash
+cd ft_containers
+make list      # build list only
+make vector    # build vector only
+make stack     # build stack only
+make queue     # build queue only
+make all       # build all
+make test      # build and run each test
+make clean
+make fclean
+make re
+```
 
-The repository includes:
-- **Source Files**: All `.cpp` and `.hpp` files are tracked
-- **Resources**: Educational materials and diagrams in `resources/` directories
-- **Subjects**: PDF specifications in `Subject/` directories
-- **Build System**: Makefiles for each exercise
+Containers: **myList**, **myVector**, **myStack**, **myQueue**. Utils (in `includes/utils/`): **pair**, **iterator_traits**, **type_traits**, **algorithm** (equal, lexicographical_compare).
 
-## Contributing
+---
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+## Building modules
+
+Each exercise has its own Makefile:
+
+```bash
+cd CPP0X/exYY
+make
+make clean
+make fclean
+make re
+```
+
+Common flags: **-Wall -Wextra -Werror**, C++98 where required.
+
+---
+
+## Contributor
+
+**Mouad Kimdil**
+
+---
+
+## License
+
+For educational use. Respect your institution’s rules and subject constraints (e.g. C++98, no forbidden libraries).

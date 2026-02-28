@@ -4,25 +4,25 @@ ScavTrap::ScavTrap() : ClapTrap() {
     HitPoint = 100;
     EnergyPoint = 50;
     AttackDamage = 20;
-    std::cout << "ScavTrap Default constructor has been called!" << std::endl;
+    std::cout << "ScavTrap default constructor called" << std::endl;
 }
 
 ScavTrap::ScavTrap(std::string name) : ClapTrap(name) {
     HitPoint = 100;
     EnergyPoint = 50;
     AttackDamage = 20;
-    std::cout << "ScavTrap Parameterized constructor has been called!" << std::endl;
+    std::cout << "ScavTrap parameterized constructor called" << std::endl;
 }
 
 ScavTrap::ScavTrap(const ScavTrap &other) : ClapTrap(other) {
     this->HitPoint = other.HitPoint;
     this->EnergyPoint = other.EnergyPoint;
     this->AttackDamage = other.AttackDamage;
-    std::cout << "ScavTrap Copy constructor has been called!" << std::endl;
+    std::cout << "ScavTrap copy constructor called" << std::endl;
 }
 
 ScavTrap::~ScavTrap() {
-    std::cout << "ScavTrap Destructor has been called!" << std::endl;
+    std::cout << "ScavTrap destructor called" << std::endl;
 }
 
 ScavTrap &ScavTrap::operator=(const ScavTrap &other) {

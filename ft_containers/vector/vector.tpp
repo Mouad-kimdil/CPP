@@ -83,3 +83,54 @@ void	myVector<T>::push_back(const T &value) {
 	_size++;
 }
 
+template <typename T>
+void	myVector<T>::pop_back() {
+	if (_size > 0) {
+		_size--;
+	}
+}
+
+template <typename T>
+bool	myVector<T>::empty() const {
+	return (_size == 0);
+}
+
+template <typename T>
+size_t	myVector<T>::capacity() const {
+	return (_capacity);
+}
+
+template <typename T>
+T	&myVector<T>::back() {
+	return (_data[_size - 1]);
+}
+
+template <typename T>
+const T	&myVector<T>::back() const {
+	return (_data[_size - 1]);
+}
+
+template <typename T>
+const T	&myVector<T>::operator[](size_t index) const {
+	return (_data[index]);
+}
+
+template <typename T>
+bool operator==(const myVector<T> &lhs, const myVector<T> &rhs) {
+	if (lhs.size() != rhs.size()) return false;
+	for (size_t i = 0; i < lhs.size(); i++) {
+		if (lhs[i] != rhs[i]) return false;
+	}
+	return true;
+}
+
+template <typename T>
+bool operator<(const myVector<T> &lhs, const myVector<T> &rhs) {
+	size_t n = lhs.size() < rhs.size() ? lhs.size() : rhs.size();
+	for (size_t i = 0; i < n; i++) {
+		if (lhs[i] < rhs[i]) return true;
+		if (rhs[i] < lhs[i]) return false;
+	}
+	return lhs.size() < rhs.size();
+}
+

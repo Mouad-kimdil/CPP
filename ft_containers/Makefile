@@ -1,38 +1,42 @@
-NAME = ft_containers
+# ft_containers root Makefile
+# Targets: list, vector, stack, queue, all, clean, fclean, re, test
 
-CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -MMD -MP -Wno-self-assign-overloaded -Iincludes -Isrcs
+.PHONY: all list vector stack queue clean fclean re test
 
-OBJ_DIR = obj
-RM = rm -rf
+all: list vector stack queue
 
-TEST_DIR = tests
-SRCS = list.cpp
-OBJS = ${addprefix ${OBJ_DIR}/, ${SRCS:.cpp=.o}}
-DEPENDS = ${OBJS:.o=.d}
+list:
+	$(MAKE) -C list
 
-all: ${NAME}
+vector:
+	$(MAKE) -C vector
 
-${NAME}: ${OBJS}
-	${CXX} ${CXXFLAGS} $^ -o $@
+stack:
+	$(MAKE) -C stack
 
-${OBJ_DIR}/%.o: ${TEST_DIR}/%.cpp | ${OBJ_DIR}
-	${CXX} ${CXXFLAGS} -c $< -o $@
-
-${OBJ_DIR}:
-	@mkdir -p ${OBJ_DIR}
+queue:
+	$(MAKE) -C queue
 
 clean:
-	${RM} ${OBJ_DIR}
+	$(MAKE) -C list clean
+	$(MAKE) -C vector clean
+	$(MAKE) -C stack clean
+	$(MAKE) -C queue clean
 
-fclean: clean
-	${RM} ${NAME} test.log
+fclean:
+	$(MAKE) -C list fclean
+	$(MAKE) -C vector fclean
+	$(MAKE) -C stack fclean
+	$(MAKE) -C queue fclean
 
 re: fclean all
 
-test: ${NAME}
-	./${NAME}
-
-.PHONY: all clean fclean re test
-
--include ${DEPENDS}
+test: all
+	@echo "=== Testing list ==="
+	$(MAKE) -C list test
+	@echo "\n=== Testing vector ==="
+	$(MAKE) -C vector test
+	@echo "\n=== Testing stack ==="
+	$(MAKE) -C stack test
+	@echo "\n=== Testing queue ==="
+	$(MAKE) -C queue test

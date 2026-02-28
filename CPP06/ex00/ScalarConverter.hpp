@@ -1,7 +1,7 @@
 #pragma once
 
 #include <iostream>
-#include <errno.h>
+#include <cerrno>
 #include <string>
 #include <limits>
 #include <climits>

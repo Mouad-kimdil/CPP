@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cctype>
 
 #define ARG_ERR "* LOUD AND UNBEARABLE FEEDBACK NOISE *"
 

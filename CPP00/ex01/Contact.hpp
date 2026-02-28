@@ -3,9 +3,8 @@
 
 #include <iostream>
 #include <iomanip>
-#include <string.h>
+#include <string>
 #include <limits>
-#include <cctype>
 
 class Contact
 {

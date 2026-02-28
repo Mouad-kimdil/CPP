@@ -6,8 +6,6 @@
 #include "Brain.hpp"
 
 int main() {
-    std::cout << "===== Basic Animal Tests =====" << std::endl;
-    // const Animal *meta = new Animal(); // this will no longer compile - Animal is abstract
     const Animal *j = new Dog();
     const Animal *i = new Cat();
     
@@ -16,17 +14,16 @@ int main() {
     
     i->makeSound();
     j->makeSound();
-    // meta->makeSound(); // Cannot call - Animal is abstract
-    
-    std::cout << "\n===== Wrong Animal Tests (No Polymorphism) =====" << std::endl;
+
+    std::cout << std::endl;
     const WrongAnimal *wrongMeta = new WrongAnimal();
     const WrongAnimal *wrongCat = new WrongCat();
     
     std::cout << wrongCat->getType() << " " << std::endl;
-    wrongCat->makeSound(); // Will call WrongAnimal::makeSound(), not WrongCat::makeSound()
+    wrongCat->makeSound();
     wrongMeta->makeSound();
-    
-    std::cout << "\n===== Array of Animals =====" << std::endl;
+
+    std::cout << std::endl;
     const int numAnimals = 4;
     Animal *animals[numAnimals];
     
@@ -39,15 +36,12 @@ int main() {
     }
     
     for (int k = 0; k < numAnimals; k++) {
-        std::cout << "Animal " << k << " is a " << animals[k]->getType() << " and makes sound: ";
         animals[k]->makeSound();
     }
     
     for (int k = 0; k < numAnimals; k++) {
         delete animals[k];
     }
-
-    std::cout << "\n===== Deep Copy Test =====" << std::endl;
 
     Dog *originalDog = new Dog();
     Brain *dogBrain = originalDog->getBrain();
@@ -66,12 +60,11 @@ int main() {
     delete originalCat;
 
     Brain *copyDogBrain = copyDog->getBrain();
-    std::cout << "Copy dog's first idea: " << copyDogBrain->getIdea(0) << std::endl;
-    std::cout << "Copy dog's second idea: " << copyDogBrain->getIdea(1) << std::endl;
-    
+    std::cout << copyDogBrain->getIdea(0) << std::endl;
+    std::cout << copyDogBrain->getIdea(1) << std::endl;
     Brain *copyCatBrain = copyCat->getBrain();
-    std::cout << "copy cat's first idea: " << copyCatBrain->getIdea(0) << std::endl;
-    std::cout << "copy cat's second idea: " << copyCatBrain->getIdea(1) << std::endl;
+    std::cout << copyCatBrain->getIdea(0) << std::endl;
+    std::cout << copyCatBrain->getIdea(1) << std::endl;
 
     delete copyDog;
     delete copyCat;

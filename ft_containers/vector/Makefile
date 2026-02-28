@@ -1,7 +1,7 @@
 NAME = vector
 
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -MMD -MP -Wno-self-assign-overloaded -Iincludes
+CXXFLAGS = -Wall -Wextra -Werror -MMD -MP -Wno-self-assign-overloaded -I.
 
 OBJ_DIR = obj
 RM = rm -rf
